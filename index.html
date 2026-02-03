@@ -7,140 +7,193 @@
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Noto+Sans+JP:wght@400;700;900&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons CDN -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
+        :root {
+            --biz-red: #C52D2D;
+            --paper-white: #FBFBF9;
+        }
         body {
             font-family: 'Noto Sans JP', sans-serif;
-            background-color: #F9F7F5;
+            background-color: var(--paper-white);
+            color: #1A1A1A;
+            line-height: 1.8;
         }
-        .font-montserrat {
-            font-family: 'Montserrat', sans-serif;
-        }
-        /* アニメーション用の微調整 */
-        .hover-lift {
-            transition: transform 0.3s ease;
-        }
-        .hover-lift:hover {
-            transform: translateY(-5px);
-        }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        .font-mincho { font-family: 'Shippori Mincho', serif; }
+
         /* スムーススクロール */
-        html {
-            scroll-behavior: smooth;
+        html { scroll-behavior: smooth; }
+
+        .hero-title {
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .image-container {
+            position: relative;
+            box-shadow: 40px 40px 80px rgba(0,0,0,0.05);
+        }
+
+        .reveal .fade-up {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .skill-bar-inner {
+            width: 0;
+            transition: width 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* 億円の配置調整用 */
+        .unit-bottom-right {
+            display: inline-flex;
+            align-items: flex-end;
+            line-height: 1;
+        }
+
+        /* 背景画像セクション */
+        .work-bg-image {
+            background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2000&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-size: cover;
+            background-position: center;
+        }
+
+        /* ヘッダーリンクの visibility 修正 */
+        .nav-link {
+            display: block;
+            height: 1.5rem; /* 24px */
+            line-height: 1.5rem;
+            overflow: hidden;
+            position: relative;
         }
     </style>
 </head>
-<body class="text-zinc-900 selection:bg-red-200 selection:text-red-900 overflow-x-hidden">
+<body class="selection:bg-red-100 selection:text-red-900 overflow-x-hidden">
 
-    <!-- 浮遊する装飾（背景） -->
-    <div class="fixed top-0 left-0 w-full h-full pointer-events-none z-[-1] overflow-hidden">
-        <div class="absolute top-1/2 left-[-5%] -translate-y-1/2 text-[35vw] font-black text-white leading-none select-none tracking-tighter font-montserrat opacity-40">
-            SALES
+    <!-- Header Navigation -->
+    <nav class="fixed top-0 left-0 w-full flex justify-between items-center px-8 md:px-16 py-10 z-50 mix-blend-difference text-white pointer-events-none">
+        <div class="pointer-events-auto">
+            <a href="#" class="text-xl font-black font-montserrat tracking-tighter italic">K.SATO</a>
         </div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="fixed top-8 left-8 right-8 flex justify-between items-start z-50 pointer-events-none">
-        <div class="pointer-events-auto bg-white p-4 border border-zinc-200 shadow-sm -rotate-2">
-            <span class="font-black tracking-tighter text-2xl flex items-center gap-2">
-                <span class="w-3 h-3 bg-[#B22222] rounded-full"></span>
-                KENTO SATO.
-            </span>
-            <span class="text-[10px] font-bold text-zinc-400 block mt-1 tracking-[0.2em]">AE / STRATEGIST</span>
-        </div>
-        
-        <div class="hidden md:flex flex-col gap-2 pointer-events-auto items-end">
-            <a href="#about" class="text-xs font-black uppercase tracking-widest hover:text-red-700 transition-all py-1 px-3 bg-white/80 backdrop-blur-sm border-r-2 border-transparent hover:border-red-700">About</a>
-            <a href="#stats" class="text-xs font-black uppercase tracking-widest hover:text-red-700 transition-all py-1 px-3 bg-white/80 backdrop-blur-sm border-r-2 border-transparent hover:border-red-700 translate-x-1">Stats</a>
-            <a href="#work" class="text-xs font-black uppercase tracking-widest hover:text-red-700 transition-all py-1 px-3 bg-white/80 backdrop-blur-sm border-r-2 border-transparent hover:border-red-700 translate-x-2">Work</a>
-            <a href="#contact" class="text-xs font-black uppercase tracking-widest hover:text-red-700 transition-all py-1 px-3 bg-white/80 backdrop-blur-sm border-r-2 border-transparent hover:border-red-700 translate-x-3">Contact</a>
+        <div class="hidden md:flex gap-12 pointer-events-auto items-center">
+            <a href="#about" class="group nav-link text-[10px] font-bold tracking-[0.2em] uppercase">
+                <div class="transition-transform duration-300 group-hover:-translate-y-full">私について (ABOUT)</div>
+                <div class="absolute top-0 left-0 w-full transition-transform duration-300 translate-y-full group-hover:translate-y-0 text-red-400">私について (ABOUT)</div>
+            </a>
+            <a href="#stats" class="group nav-link text-[10px] font-bold tracking-[0.2em] uppercase">
+                <div class="transition-transform duration-300 group-hover:-translate-y-full">実績数値 (STATS)</div>
+                <div class="absolute top-0 left-0 w-full transition-transform duration-300 translate-y-full group-hover:translate-y-0 text-red-400">実績数値 (STATS)</div>
+            </a>
+            <a href="#work" class="group nav-link text-[10px] font-bold tracking-[0.2em] uppercase">
+                <div class="transition-transform duration-300 group-hover:-translate-y-full">プロジェクト (WORK)</div>
+                <div class="absolute top-0 left-0 w-full transition-transform duration-300 translate-y-full group-hover:translate-y-0 text-red-400">プロジェクト (WORK)</div>
+            </a>
+            <a href="#contact" class="group nav-link text-[10px] font-bold tracking-[0.2em] uppercase">
+                <div class="transition-transform duration-300 group-hover:-translate-y-full">連絡先 (CONTACT)</div>
+                <div class="absolute top-0 left-0 w-full transition-transform duration-300 translate-y-full group-hover:translate-y-0 text-red-400">連絡先 (CONTACT)</div>
+            </a>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section class="relative min-h-screen flex items-center px-6 pt-20">
-        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-0 items-center">
-            <div class="md:col-span-8 z-10 relative">
-                <div class="bg-[#B22222] text-white text-[10px] font-bold px-3 py-1 inline-block mb-6 rotate-1">
-                    PORTFOLIO VOL.01 / 2024
+    <section class="relative min-h-screen flex items-center justify-center py-20 px-6 overflow-hidden reveal">
+        <div class="max-w-7xl mx-auto w-full grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+            <div class="md:col-span-7 z-10 relative text-center md:text-left">
+                <div class="fade-up" style="transition-delay: 0.1s">
+                    <div class="inline-flex items-center gap-4 mb-8">
+                        <span class="h-[1px] w-8 bg-red-700"></span>
+                        <span class="text-[10px] font-black uppercase tracking-[0.4em] text-red-700">Strategic Sales Specialist</span>
+                    </div>
+                    <h1 class="hero-title text-7xl md:text-[11rem] font-black leading-[0.85] tracking-tighter mb-10">
+                        数字と、 <br />
+                        <span class="text-[#B22222] italic drop-shadow-lg font-mincho">情熱。</span>
+                    </h1>
                 </div>
-                <h1 class="text-6xl md:text-[8rem] font-black leading-[0.9] tracking-tighter mb-8 font-montserrat">
-                    DIGITS <br />
-                    <span class="text-[#B22222] italic drop-shadow-sm">& EMOTION.</span>
-                </h1>
-                <div class="flex flex-col md:flex-row gap-8 items-start">
-                    <p class="max-w-xs text-sm font-medium leading-relaxed text-zinc-600 border-l-2 border-[#B22222] pl-4">
-                        数字を追う。それ以上に、顧客の未来を追う。<br />
-                        泥臭さとロジック、その交差点で最高の提案を。
-                    </p>
-                    <a href="#stats" class="group cursor-pointer mt-4 md:mt-0">
-                        <div class="flex items-center gap-4 group-hover:gap-6 transition-all duration-300">
-                            <span class="text-xs font-black uppercase tracking-widest">Scroll to explore</span>
-                            <i data-lucide="arrow-right" class="text-[#B22222]"></i>
-                        </div>
-                    </a>
+                
+                <div class="fade-up flex flex-col md:flex-row gap-12 items-start mt-4" style="transition-delay: 0.3s">
+                    <div class="max-w-xs text-sm font-bold text-zinc-500 leading-loose text-left border-l-2 border-red-700 pl-6">
+                        論理でビジネスを構築し、熱量で組織を動かす。30歳の現在地。
+                        <p class="text-zinc-300 mt-2 font-montserrat uppercase tracking-widest text-[9px]">30 Years Old / Tokyo Based</p>
+                    </div>
+                    <div class="flex items-center">
+                        <a href="#stats" class="group flex items-center gap-4 transition-all">
+                            <span class="text-[10px] font-black uppercase tracking-widest group-hover:text-red-700">詳しく見る (EXPLORE)</span>
+                            <div class="w-10 h-10 rounded-full border border-zinc-200 flex items-center justify-center group-hover:border-red-700 group-hover:bg-red-700 group-hover:text-white transition-all transform group-hover:translate-y-1 shadow-sm">
+                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                            </div>
+                        </a>
+                    </div>
                 </div>
             </div>
 
-            <div class="md:col-span-4 mt-12 md:mt-0 relative">
-                <div class="relative w-full aspect-[3/4] bg-zinc-200 shadow-2xl rotate-3 group overflow-hidden">
-                    <!-- 人物画像（不透明） -->
-                    <img 
-                        src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop" 
-                        alt="Kento Sato Portrait"
-                        class="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0"
-                    >
-                </div>
-                <div class="absolute -top-4 -right-4 bg-yellow-200 text-zinc-900 p-3 text-[10px] font-bold shadow-lg -rotate-12 max-w-[120px] z-20">
-                    "2024年度 下半期MVP獲得。現場主義を貫くAE。"
+            <div class="md:col-span-5 flex justify-center md:justify-center relative mt-12 md:mt-0">
+                <div class="fade-up relative w-full max-w-sm image-container" style="transition-delay: 0.2s">
+                    <div class="relative aspect-[3/4] bg-zinc-200 shadow-2xl rotate-3 group overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=1000&auto=format&fit=crop" 
+                            alt="佐藤健斗 ポートレート"
+                            class="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 contrast-125"
+                        >
+                    </div>
+                    <div class="absolute -top-10 -right-8 bg-yellow-200 text-zinc-900 p-5 text-[11px] font-bold shadow-2xl rotate-6 max-w-[150px] z-20 border-b-4 border-yellow-300/50">
+                        <i data-lucide="award" class="w-4 h-4 mb-3 text-red-700"></i>
+                        2024年度 下半期MVP獲得。<br>泥臭い現場主義を貫くAE。
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- About Section -->
-    <section id="about" class="py-32 px-6">
-        <div class="max-w-5xl mx-auto">
-            <div class="relative flex flex-col md:flex-row gap-16">
-                <div class="md:w-1/3 order-2 md:order-1">
-                    <div class="md:sticky md:top-32 space-y-12">
-                        <div class="rotate-2">
-                            <h4 class="text-xs font-black uppercase tracking-widest text-zinc-400 mb-4 flex items-center gap-2">
-                                <span class="w-8 h-[1px] bg-zinc-300"></span> Philosophy
-                            </h4>
-                            <p class="text-2xl font-bold leading-tight">「売ってからがスタート」を体現する仕組み作り。</p>
-                        </div>
-                        <div class="-rotate-1">
-                            <h4 class="text-xs font-black uppercase tracking-widest text-zinc-400 mb-4 flex items-center gap-2">
-                                <span class="w-8 h-[1px] bg-zinc-300"></span> Strategy
-                            </h4>
-                            <p class="text-sm text-zinc-600 leading-relaxed">
-                                SaaSプロダクトの導入はゴールではありません。顧客のLTVを最大化させるため、カスタマーサクセスと連動した「勝てるパイプライン」を構築します。
-                            </p>
+    <section id="about" class="py-40 px-6 bg-white reveal relative">
+        <div class="max-w-7xl mx-auto flex flex-col gap-12">
+            <div class="fade-up">
+                <h2 class="text-[9px] font-black text-red-700 tracking-[0.5em] uppercase pb-4 border-b border-zinc-100 mb-8">
+                    01 / 自己紹介 (PROFILE)
+                </h2>
+            </div>
+            
+            <div class="grid md:grid-cols-12 gap-0">
+                <div class="md:col-span-7 fade-up md:pt-12">
+                    <h3 class="text-4xl md:text-[4rem] font-mincho font-extrabold leading-tight mb-16 tracking-tighter">
+                        データに基づき、<br>
+                        <span class="text-red-700 underline decoration-8 underline-offset-[12px] decoration-red-100">心</span>に訴える。
+                    </h3>
+                    <div class="max-w-xl space-y-12">
+                        <p class="text-zinc-600 text-lg leading-relaxed font-medium text-justify">
+                            ITスタートアップのアカウントエグゼクティブとして、大手企業のDXプロジェクトを牽引しています。論理的な戦略立案と、現場に寄り添う泥臭いコミュニケーションの両立を強みとしています。
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-10 border-t border-zinc-100 pt-12">
+                             <div class="space-y-2 text-center md:text-left">
+                                <span class="text-[9px] font-black uppercase text-red-700 tracking-widest">経歴 (EXPERIENCE)</span>
+                                <p class="text-lg font-bold font-mincho italic">Account Executive @ IT Startup</p>
+                             </div>
+                             <div class="space-y-2 text-center md:text-left">
+                                <span class="text-[9px] font-black uppercase text-red-700 tracking-widest">専門分野 (SPECIALTY)</span>
+                                <p class="text-lg font-bold font-mincho italic">Sales Strategy & DX</p>
+                             </div>
                         </div>
                     </div>
                 </div>
-                
-                <div class="md:w-2/3 order-1 md:order-2">
-                    <div class="bg-white p-8 md:p-16 border border-zinc-200 shadow-sm relative overflow-hidden">
-                        <div class="absolute top-0 right-10 w-px h-full bg-red-50"></div>
-                        <h2 class="text-sm font-black text-[#B22222] mb-12 uppercase tracking-tighter">/ Profile /</h2>
-                        <div class="space-y-8 text-xl md:text-3xl font-bold leading-[1.2] tracking-tight text-zinc-800">
-                            <p>20代は商社にて泥臭い新規開拓に従事。</p>
-                            <p class="text-zinc-300">現在はITスタートアップにて、<br>データと仮説に基づいた<br>インサイト営業を展開。</p>
-                            <p>30歳になり、プレイヤーとしてだけでなく<br>組織の営業効率を最大化させる<br>イネーブルメント構築に挑戦中。</p>
-                        </div>
 
-                        <div class="mt-20 grid grid-cols-2 gap-8 border-t border-zinc-100 pt-12">
-                            <div>
-                                <span class="text-[10px] font-black uppercase text-zinc-400">Current Role</span>
-                                <p class="text-sm font-bold mt-2">Account Executive @ IT Startup</p>
-                            </div>
-                            <div>
-                                <span class="text-[10px] font-black uppercase text-zinc-400">Based In</span>
-                                <p class="text-sm font-bold mt-2">Tokyo, Japan</p>
-                            </div>
+                <div class="md:col-span-5 relative mt-20 md:mt-0">
+                    <div class="bg-zinc-900 text-white p-12 md:p-16 md:absolute md:-top-20 md:right-0 shadow-3xl z-10 fade-up" style="transition-delay: 0.2s">
+                        <div class="text-8xl font-black font-montserrat text-red-600 mb-8 tracking-tighter text-center md:text-left">125<span class="text-xl ml-2 font-light">%</span></div>
+                        <h4 class="font-bold text-2xl mb-6 font-mincho text-center md:text-left">平均目標達成率</h4>
+                        <p class="text-sm text-zinc-400 leading-relaxed mb-10 font-medium text-center md:text-left">市場の変動に左右されない確実なパイプライン管理と、顧客の本質的な課題を突く仮説検証が私のスタイルです。直近3年間、目標の120%超を維持し続けています。</p>
+                        <div class="h-[1px] w-full bg-zinc-800"></div>
+                        <div class="mt-8 flex justify-between items-center text-zinc-500">
+                            <span class="text-[8px] font-bold uppercase tracking-[0.3em]">Consistency in results</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
                         </div>
                     </div>
                 </div>
@@ -148,146 +201,149 @@
         </div>
     </section>
 
-    <!-- Stats Section -->
-    <section id="stats" class="py-32 bg-zinc-900 text-white overflow-hidden relative">
-        <div class="max-w-7xl mx-auto px-6 relative z-10">
-            <div class="flex flex-col md:flex-row items-end justify-between mb-24 gap-8">
-                <h2 class="text-6xl md:text-8xl font-black italic tracking-tighter font-montserrat leading-none">THE <br>NUMBERS.</h2>
-                <p class="max-w-xs text-zinc-400 text-xs font-bold leading-relaxed uppercase tracking-widest">
-                    結果は、嘘をつかない。<br>
-                    しかし、数字の裏にある「プロセス」こそが私の商品です。
-                </p>
+    <!-- Statistics Section -->
+    <section id="stats" class="py-40 bg-[#121212] text-white reveal relative px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-32 fade-up relative text-center md:text-left">
+                <span class="text-[9px] font-black text-red-600 tracking-[0.5em] mb-12 block">02 / 実績数値 (STATISTICS)</span>
+                <h3 class="text-6xl md:text-[11rem] font-mincho font-bold leading-[0.8] tracking-tighter">
+                    確信を、<br>
+                    <span class="text-zinc-600 italic">数字で。</span>
+                </h3>
             </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-1">
-                <!-- Stat Card 1 -->
-                <div class="p-6 md:p-10 border border-zinc-800 flex flex-col justify-between aspect-square transition-all hover:bg-[#B22222] group -rotate-2 overflow-hidden">
-                    <span class="text-[10px] font-bold text-zinc-500 group-hover:text-white uppercase tracking-widest">Annual Achv.</span>
-                    <span class="text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-none my-4 whitespace-nowrap flex items-baseline gap-1 font-montserrat">
-                        125<span class="text-[0.35em] font-bold tracking-normal">%</span>
-                    </span>
-                    <span class="text-xs font-bold text-red-700 group-hover:text-red-200">2024 FY</span>
+            
+            <div class="grid md:grid-cols-12 gap-8 items-end">
+                <div class="md:col-span-8 bg-zinc-900/50 p-12 md:p-24 border border-zinc-800 relative overflow-hidden group fade-up">
+                    <div class="absolute -right-20 -bottom-20 text-[20rem] font-black text-white/[0.03] font-montserrat pointer-events-none group-hover:scale-110 transition-transform duration-1000 uppercase">Deal</div>
+                    <span class="text-[9px] font-bold text-red-600 uppercase tracking-widest mb-16 block border-l border-red-600 pl-4 uppercase">主要実績 (PRIMARY PERFORMANCE)</span>
+                    <div class="flex flex-col md:flex-row md:items-end gap-2 relative z-10">
+                        <div class="text-8xl md:text-[14rem] font-black font-montserrat leading-none tracking-tighter text-center md:text-left">1.2</div>
+                        <div class="unit-bottom-right mb-6 md:mb-12 justify-center md:justify-start">
+                            <span class="text-3xl md:text-5xl font-mincho text-zinc-500 italic font-bold">億円</span>
+                        </div>
+                        <div class="max-w-xs pb-6 md:ml-10 text-center md:text-left">
+                            <h4 class="text-2xl font-bold font-mincho mb-4 leading-tight">最高受注規模</h4>
+                            <p class="text-sm text-zinc-500 font-medium leading-loose">全社DXプロジェクトにおける、各部門間の高度な利害調整を完遂した結果の受注実績です。</p>
+                        </div>
+                    </div>
                 </div>
-                <!-- Stat Card 2 -->
-                <div class="p-6 md:p-10 border border-zinc-800 flex flex-col justify-between aspect-square transition-all hover:bg-[#B22222] group rotate-1 overflow-hidden">
-                    <span class="text-[10px] font-bold text-zinc-500 group-hover:text-white uppercase tracking-widest">New Revenue</span>
-                    <span class="text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-none my-4 whitespace-nowrap flex items-baseline gap-1 font-montserrat">
-                        1.2<span class="text-[0.35em] font-bold tracking-normal">B</span>
-                    </span>
-                    <span class="text-xs font-bold text-red-700 group-hover:text-red-200">JPY / Large Deal</span>
-                </div>
-                <!-- Stat Card 3 -->
-                <div class="p-6 md:p-10 border border-zinc-800 flex flex-col justify-between aspect-square transition-all hover:bg-[#B22222] group -rotate-1 overflow-hidden">
-                    <span class="text-[10px] font-bold text-zinc-500 group-hover:text-white uppercase tracking-widest">Team Growth</span>
-                    <span class="text-5xl md:text-6xl lg:text-7xl font-black tracking-tighter leading-none my-4 whitespace-nowrap flex items-baseline gap-1 font-montserrat">
-                        140<span class="text-[0.35em] font-bold tracking-normal">%</span>
-                    </span>
-                    <span class="text-xs font-bold text-red-700 group-hover:text-red-200">Pipeline Efficiency</span>
-                </div>
-                <!-- Stat Card 4 -->
-                <div class="p-6 md:p-10 border border-zinc-800 flex flex-col justify-between aspect-square transition-all hover:bg-[#B22222] group rotate-3 overflow-hidden">
-                    <span class="text-[10px] font-bold text-zinc-500 group-hover:text-white uppercase tracking-widest">MVP Count</span>
-                    <span class="text-6xl md:text-7xl lg:text-8xl font-black tracking-tighter leading-none my-4 whitespace-nowrap flex items-baseline gap-1 font-montserrat">
-                        04<span class="text-[0.35em] font-bold tracking-normal"></span>
-                    </span>
-                    <span class="text-xs font-bold text-red-700 group-hover:text-red-200">Career Awards</span>
+                
+                <div class="md:col-span-4 grid grid-cols-1 gap-6">
+                    <div class="p-10 border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 transition-all duration-500 fade-up" style="transition-delay: 0.2s">
+                        <span class="text-[9px] font-bold uppercase tracking-widest text-zinc-500 mb-6 block italic">Optimization</span>
+                        <div class="text-6xl font-black font-montserrat mb-2 tracking-tighter text-center md:text-left">140<span class="text-lg text-red-600 ml-2">%</span></div>
+                        <p class="text-[10px] font-bold text-zinc-400 text-center md:text-left">パイプライン効率改善率 (EFFICIENCY)</p>
+                    </div>
+                    <div class="p-10 border border-zinc-800 bg-zinc-900/50 hover:bg-zinc-800 transition-all duration-500 fade-up" style="transition-delay: 0.3s">
+                        <span class="text-[9px] font-bold uppercase tracking-widest text-zinc-500 mb-6 block italic">Recognition</span>
+                        <div class="text-6xl font-black font-montserrat mb-2 tracking-tighter text-center md:text-left">04<span class="text-lg text-red-600 ml-2">回</span></div>
+                        <p class="text-[10px] font-bold text-zinc-400 text-center md:text-left">社内MVP・優秀賞受賞数 (AWARDS)</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Case Study Section -->
-    <section id="work" class="py-32 px-6">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid md:grid-cols-12 gap-12 items-start">
-                <div class="md:col-span-4 md:sticky md:top-32">
-                    <h2 class="text-sm font-black text-[#B22222] mb-8 uppercase tracking-[0.3em]">Selected Work</h2>
-                    <p class="text-4xl font-black leading-none tracking-tighter mb-8">CASE STUDY: <br>001_DX_PROJ</p>
-                    <div class="flex gap-2">
-                        <span class="text-[10px] font-bold border border-zinc-200 px-2 py-1 uppercase">Manufacturing</span>
-                        <span class="text-[10px] font-bold border border-zinc-200 px-2 py-1 uppercase">Enterprise</span>
-                        <span class="text-[10px] font-bold border border-zinc-200 px-2 py-1 uppercase">SaaS</span>
+    <section id="work" class="py-20 reveal work-bg-image relative px-6">
+        <div class="max-w-7xl mx-auto relative flex justify-center">
+            <div class="w-full bg-white p-12 md:p-24 shadow-4xl border border-zinc-50 fade-up">
+                <span class="text-[9px] font-black text-red-700 tracking-[0.5em] uppercase mb-12 block">03 / 事例 (CASE STUDY)</span>
+                <h3 class="text-5xl md:text-7xl font-mincho font-extrabold leading-tight mb-16 tracking-tighter text-center md:text-left">
+                    変革の最前線、大手製造業の<br><span class="text-red-700 underline decoration-red-100 underline-offset-8">DX推進。</span>
+                </h3>
+                <div class="grid md:grid-cols-2 gap-16 mb-20 items-start">
+                    <div class="flex flex-col md:flex-row gap-8 items-center md:items-start">
+                        <div class="w-1 md:w-1 h-12 md:h-auto bg-red-700 shrink-0"></div>
+                        <div class="text-center md:text-left">
+                            <span class="text-[10px] font-black uppercase text-zinc-300 block mb-4 tracking-widest">課題 (CHALLENGE)</span>
+                            <p class="text-zinc-600 font-medium leading-loose text-base italic">
+                                既存システムの老朽化と部門間の不干渉が課題でした。現場担当者のキャリアにフォーカスし、「5年後の自分たちのために」というストーリーを軸に合意形成を導きました。
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-10 bg-zinc-900 text-white border-r-4 border-red-700 text-center md:text-right shadow-xl">
+                         <p class="text-3xl font-black font-mincho leading-tight">1.2億円の全社受注。<br>年間2,000時間の削減。</p>
                     </div>
                 </div>
-                
-                <div class="md:col-span-8 space-y-24">
-                    <div class="relative">
-                        <div class="aspect-video bg-zinc-200 mb-8 overflow-hidden group">
-                            <div class="w-full h-full bg-gradient-to-br from-zinc-300 to-zinc-400 flex items-center justify-center italic text-zinc-500 text-sm">
-                                [ PROJECT_VISUAL_001 ]
-                            </div>
-                        </div>
-                        <div class="grid md:grid-cols-2 gap-12">
-                            <div>
-                                <h5 class="text-xs font-black uppercase text-[#B22222] mb-4">The Challenge</h5>
-                                <p class="text-sm leading-relaxed text-zinc-600 font-medium">
-                                    国内最大手クラスの製造業における、既存システムの硬直化。現場の抵抗勢力と役員のコスト意識の乖離をどう埋めるかが最大の壁でした。
-                                </p>
-                            </div>
-                            <div>
-                                <h5 class="text-xs font-black uppercase text-[#B22222] mb-4">The Solution</h5>
-                                <p class="text-sm leading-relaxed text-zinc-600 font-medium">
-                                    全12回の個別ワークショップを開催。ツール導入のメリットではなく、現場担当者の「5年後のキャリア」にフォーカスした合意形成を実施。
-                                </p>
-                            </div>
-                        </div>
-                        <div class="mt-12 bg-zinc-100 p-8 border-l-4 border-[#B22222]">
-                            <span class="text-[10px] font-black text-zinc-400 uppercase">Impact</span>
-                            <p class="text-2xl font-bold mt-2">1.2億円の全社一括受注、および年間2,000時間の工数削減を達成。</p>
-                        </div>
-                    </div>
+                <div class="flex justify-center md:justify-end">
+                    <a href="#" class="inline-flex items-center gap-6 group">
+                        <span class="text-[10px] font-black uppercase tracking-[0.4em]">プロジェクト詳細 (DETAILS)</span>
+                        <div class="w-16 h-[1px] bg-red-700 transition-all group-hover:w-24"></div>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Skills Section -->
-    <section id="skills" class="py-32 bg-white px-6 border-y border-zinc-100">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid md:grid-cols-2 gap-24">
-                <div>
-                    <h2 class="text-8xl font-black tracking-tighter opacity-10 mb-8 font-montserrat">SKILLS</h2>
-                    <div class="space-y-4">
-                        <div class="group">
-                            <div class="flex justify-between items-end mb-2">
-                                <span class="text-xl font-black group-hover:text-[#B22222] transition-colors uppercase">Insight Selling</span>
-                                <span class="text-xs font-bold text-zinc-400">95%</span>
-                            </div>
-                            <div class="h-[2px] w-full bg-zinc-100 overflow-hidden">
-                                <div class="h-full bg-[#B22222] w-[95%]"></div>
-                            </div>
+    <section id="skills" class="py-40 px-6 bg-white reveal">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-12 gap-16">
+            <div class="md:col-span-5 fade-up text-center md:text-left">
+                <span class="text-[9px] font-black text-red-700 tracking-[0.5em] uppercase mb-12 block">04 / 専門スキル (EXPERTISE)</span>
+                <h3 class="text-5xl md:text-[6rem] font-mincho font-bold leading-none tracking-tighter mb-24 uppercase">
+                    保有スキル
+                </h3>
+                
+                <div id="skill-container" class="space-y-20 max-w-md mx-auto md:mx-0">
+                    <div class="group">
+                        <div class="flex justify-between items-end mb-6">
+                            <span class="text-2xl font-bold font-mincho tracking-tight group-hover:text-red-700 transition-colors uppercase">インサイト営業</span>
+                            <span class="text-[10px] font-black text-zinc-300 font-montserrat tracking-widest uppercase">Expert</span>
                         </div>
-                        <div class="group">
-                            <div class="flex justify-between items-end mb-2">
-                                <span class="text-xl font-black group-hover:text-[#B22222] transition-colors uppercase">Sales Strategy</span>
-                                <span class="text-xs font-bold text-zinc-400">90%</span>
-                            </div>
-                            <div class="h-[2px] w-full bg-zinc-100 overflow-hidden">
-                                <div class="h-full bg-[#B22222] w-[90%]"></div>
-                            </div>
+                        <div class="h-[1px] w-full bg-zinc-50 overflow-hidden">
+                            <div class="skill-bar-inner h-full bg-red-700" data-width="95%"></div>
                         </div>
-                        <div class="group">
-                            <div class="flex justify-between items-end mb-2">
-                                <span class="text-xl font-black group-hover:text-[#B22222] transition-colors uppercase">Data Analysis</span>
-                                <span class="text-xs font-bold text-zinc-400">85%</span>
-                            </div>
-                            <div class="h-[2px] w-full bg-zinc-100 overflow-hidden">
-                                <div class="h-full bg-[#B22222] w-[85%]"></div>
-                            </div>
+                    </div>
+                    <div class="group">
+                        <div class="flex justify-between items-end mb-6">
+                            <span class="text-2xl font-bold font-mincho tracking-tight group-hover:text-red-700 transition-colors uppercase">営業戦略立案</span>
+                            <span class="text-[10px] font-black text-zinc-300 font-montserrat tracking-widest uppercase">Specialist</span>
+                        </div>
+                        <div class="h-[1px] w-full bg-zinc-50 overflow-hidden">
+                            <div class="skill-bar-inner h-full bg-red-700" data-width="90%"></div>
+                        </div>
+                    </div>
+                    <div class="group">
+                        <div class="flex justify-between items-end mb-6">
+                            <span class="text-2xl font-bold font-mincho tracking-tight group-hover:text-red-700 transition-colors uppercase">データ分析</span>
+                            <span class="text-[10px] font-black text-zinc-300 font-montserrat tracking-widest uppercase">Data-driven</span>
+                        </div>
+                        <div class="h-[1px] w-full bg-zinc-50 overflow-hidden">
+                            <div class="skill-bar-inner h-full bg-red-700" data-width="85%"></div>
                         </div>
                     </div>
                 </div>
-                
-                <div class="flex flex-col justify-center">
-                    <div class="p-12 border-2 border-dashed border-zinc-200 rotate-1 relative">
-                        <div class="absolute -top-6 -left-6 bg-[#B22222] text-white w-12 h-12 flex items-center justify-center rounded-full font-black italic shadow-xl">!</div>
-                        <h4 class="text-xl font-black mb-6 uppercase tracking-tighter">My Tool-belt</h4>
-                        <div class="flex flex-wrap gap-3">
-                            <span class="px-4 py-2 bg-zinc-50 text-xs font-bold border border-zinc-200 hover:border-red-700 transition-colors">Salesforce</span>
-                            <span class="px-4 py-2 bg-zinc-50 text-xs font-bold border border-zinc-200 hover:border-red-700 transition-colors">Tableau</span>
-                            <span class="px-4 py-2 bg-zinc-50 text-xs font-bold border border-zinc-200 hover:border-red-700 transition-colors">Notion</span>
-                            <span class="px-4 py-2 bg-zinc-50 text-xs font-bold border border-zinc-200 hover:border-red-700 transition-colors">Slack</span>
-                            <span class="px-4 py-2 bg-zinc-50 text-xs font-bold border border-zinc-200 hover:border-red-700 transition-colors">ChatGPT</span>
+            </div>
+            
+            <div class="md:col-span-7 flex items-center justify-center py-20 fade-up" style="transition-delay: 0.3s">
+                <div class="relative grid grid-cols-2 gap-4 md:gap-8 max-w-lg w-full">
+                    <div class="p-6 md:p-16 bg-zinc-900 text-white flex flex-col justify-between aspect-square rotate-3 hover:rotate-0 transition-all cursor-default shadow-xl text-center md:text-left">
+                        <i data-lucide="cpu" class="w-6 h-6 text-red-600 mb-8 mx-auto md:mx-0"></i>
+                        <div>
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-zinc-500 mb-2 block uppercase text-center md:text-left">Stack 01</span>
+                            <h5 class="text-2xl font-black font-montserrat tracking-tighter text-center md:text-left">Salesforce</h5>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-16 bg-white border border-zinc-100 flex flex-col justify-between aspect-square -rotate-2 hover:rotate-0 transition-all cursor-default shadow-2xl text-center md:text-left">
+                        <i data-lucide="bar-chart-3" class="w-6 h-6 text-red-700 mb-8 mx-auto md:mx-0"></i>
+                        <div>
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-zinc-400 mb-2 block uppercase text-center md:text-left">Stack 02</span>
+                            <h5 class="text-2xl font-black font-montserrat text-zinc-900 tracking-tighter text-center md:text-left">Tableau</h5>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-16 bg-zinc-100 flex flex-col justify-between aspect-square -rotate-6 hover:rotate-0 transition-all cursor-default text-center md:text-left">
+                        <i data-lucide="message-square" class="w-6 h-6 text-zinc-400 mb-8 mx-auto md:mx-0"></i>
+                        <div>
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-zinc-400 mb-2 block uppercase text-center md:text-left">Stack 03</span>
+                            <h5 class="text-2xl font-black font-montserrat text-zinc-900 tracking-tighter text-center md:text-left">Slack</h5>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-16 bg-red-700 text-white flex flex-col justify-between aspect-square rotate-6 hover:rotate-0 transition-all cursor-default shadow-2xl text-center md:text-left">
+                        <i data-lucide="brain" class="w-6 h-6 mb-8 mx-auto md:mx-0 text-red-200"></i>
+                        <div>
+                            <span class="text-[9px] font-bold uppercase tracking-widest text-red-300 mb-2 block uppercase text-center md:text-left">Stack 04</span>
+                            <h5 class="text-2xl font-black font-montserrat tracking-tighter text-center md:text-left">ChatGPT</h5>
                         </div>
                     </div>
                 </div>
@@ -296,33 +352,78 @@
     </section>
 
     <!-- Contact Section -->
-    <section id="contact" class="py-40 bg-[#B22222] text-white px-6 relative overflow-hidden">
-        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80vw] h-[80vw] border border-white/10 rounded-full animate-pulse"></div>
-        <div class="max-w-4xl mx-auto text-center relative z-10">
-            <span class="text-xs font-black uppercase tracking-[0.5em] mb-8 block text-red-200">Get in touch</span>
-            <h2 class="text-6xl md:text-9xl font-black tracking-tighter mb-16 leading-none font-montserrat">LET'S <br>TALK.</h2>
-            <div class="flex flex-col items-center gap-8">
-                <a href="mailto:contact@example.com" class="group text-2xl md:text-4xl font-bold border-b-4 border-white pb-2 hover:text-red-200 transition-all flex items-center gap-4">
-                    HI@KENTOSATO.COM
-                    <i data-lucide="arrow-right" class="group-hover:translate-x-4 transition-transform w-8 h-8 md:w-12 md:h-12"></i>
-                </a>
+    <section id="contact" class="py-60 px-6 bg-red-700 text-white reveal overflow-hidden relative">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 items-center z-10 relative">
+            <div class="fade-up text-center md:text-left">
+                <span class="text-[10px] font-black uppercase tracking-[0.6em] mb-12 block text-red-200">05 / 連絡先 (CONTACT)</span>
+                <h2 class="text-7xl md:text-[10rem] font-mincho font-bold leading-[0.9] mb-12 tracking-tighter">まずは、<br>対話。</h2>
             </div>
+            
+            <div class="flex flex-col items-center md:items-end gap-12 fade-up" style="transition-delay: 0.2s">
+                <a href="mailto:hi@kentosato.com" class="group text-2xl md:text-5xl font-black font-montserrat tracking-tighter border-b-8 border-white pb-4 hover:border-white transition-all flex items-center gap-8 leading-none italic">
+                    HI@KENTOSATO.COM
+                    <i data-lucide="arrow-right-circle" class="w-10 h-10 md:w-16 md:h-16 transition-transform group-hover:translate-x-4"></i>
+                </a>
+                <p class="text-red-200 text-sm font-bold tracking-widest uppercase text-center md:text-right leading-loose">
+                    戦略的役割、講演、コンサルティングのご相談を受け付けています。<br>
+                    お気軽にご連絡ください。
+                </p>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-[-10%] right-[-5%] text-[40vw] font-black text-white/5 font-montserrat select-none pointer-events-none leading-none italic uppercase">
+            Hello
         </div>
     </section>
 
     <!-- Footer -->
-    <footer class="py-12 px-8 flex flex-col md:flex-row justify-between items-center gap-4 bg-[#F9F7F5]">
-        <div class="font-black tracking-tighter text-sm uppercase">Kento Sato Portfolio v1.0</div>
-        <div class="text-[10px] font-bold text-zinc-400">© 2024 DESIGNED BY KENTO SATO. ALL RIGHTS RESERVED.</div>
-        <div class="flex gap-8 text-[10px] font-bold text-zinc-400">
-            <span>MADE IN TOKYO</span>
+    <footer class="py-12 px-12 flex flex-col md:flex-row justify-between items-center bg-[#FBFBF9] border-t border-zinc-100">
+        <div class="font-black text-sm uppercase tracking-tighter font-montserrat text-zinc-300">K.SATO / v6.1-REFINED-FINAL</div>
+        <div class="text-[10px] font-bold text-zinc-300 uppercase tracking-widest text-center md:text-left">© 2024 Strategic AE Portfolio. All rights reserved.</div>
+        <div class="flex gap-8 text-[10px] font-bold text-zinc-400 uppercase tracking-widest">
+            <span>TOKYO, JP</span>
             <span>EST. 1996</span>
         </div>
     </footer>
 
-    <!-- Lucide Icons Initialize -->
+    <!-- Scripts -->
     <script>
         lucide.createIcons();
+
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('reveal');
+                    
+                    const bars = entry.target.querySelectorAll('.skill-bar-inner');
+                    bars.forEach(bar => {
+                        const targetWidth = bar.getAttribute('data-width');
+                        if (targetWidth) {
+                            bar.style.width = targetWidth + '%';
+                        }
+                    });
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        if (window.innerWidth > 768) {
+            document.addEventListener('mousemove', (e) => {
+                const moveX = (e.clientX - window.innerWidth / 2) * 0.01;
+                const moveY = (e.clientY - window.innerHeight / 2) * 0.01;
+                document.querySelectorAll('.image-container img').forEach(img => {
+                    img.style.transform = `translate(${moveX}px, ${moveY}px) scale(1.05)`;
+                });
+            });
+        }
     </script>
 </body>
 </html>
